@@ -15,6 +15,10 @@ services:
       dockerfile: src/PublicApi/Dockerfile
     depends_on:
       - "sqlserver"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/tmp
   sqlserver:
     image: mcr.microsoft.com/azure-sql-edge
     ports:
