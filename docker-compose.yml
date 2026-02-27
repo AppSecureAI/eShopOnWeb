@@ -8,6 +8,9 @@ services:
       dockerfile: src/Web/Dockerfile
     depends_on:
       - "sqlserver"
+    read_only: true
+    tmpfs:
+      - /tmp
   eshoppublicapi:
     image: ${DOCKER_REGISTRY-}eshoppublicapi
     build:
