@@ -22,4 +22,6 @@ services:
     environment:
       - SA_PASSWORD=@someThingComplicated1234
       - ACCEPT_EULA=Y
+    security_opt:
+      - no-new-privileges:true
 
