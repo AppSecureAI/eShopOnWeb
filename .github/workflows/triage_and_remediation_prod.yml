@@ -1,4 +1,4 @@
-  name: Triage and Remediation Integ
+  name: Triage and Remediation Prod
 
   permissions:
     contents: read
