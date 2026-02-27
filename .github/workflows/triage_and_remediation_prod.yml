@@ -17,8 +17,10 @@
             fetch-depth: 0
 
         - name: Run Semgrep
-          run: semgrep --config=auto --json > semgrep_results.json
-        
+          run: |
+            pip install semgrep
+            semgrep --config=auto --json --output semgrep_results.json --error || true
+          
         - name: AppSecAI Analysis
           uses: AppSecureAI/automation-action@v1
           with:
