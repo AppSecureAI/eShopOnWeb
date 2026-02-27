@@ -8,6 +8,8 @@ services:
       dockerfile: src/Web/Dockerfile
     depends_on:
       - "sqlserver"
+    security_opt:
+      - no-new-privileges:true
   eshoppublicapi:
     image: ${DOCKER_REGISTRY-}eshoppublicapi
     build:
