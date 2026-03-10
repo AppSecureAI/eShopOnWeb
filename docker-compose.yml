@@ -6,6 +6,7 @@ services:
     build:
       context: .
       dockerfile: src/Web/Dockerfile
+    read_only: true
     depends_on:
       - "sqlserver"
   eshoppublicapi:
