@@ -13,6 +13,7 @@ services:
     build:
       context: .
       dockerfile: src/PublicApi/Dockerfile
+    read_only: true
     depends_on:
       - "sqlserver"
   sqlserver:
