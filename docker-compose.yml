@@ -17,9 +17,13 @@ services:
       - "sqlserver"
   sqlserver:
     image: mcr.microsoft.com/azure-sql-edge
+    read_only: true
     ports:
       - "1433:1433"
     environment:
       - SA_PASSWORD=@someThingComplicated1234
       - ACCEPT_EULA=Y
+    tmpfs:
+      - /tmp
+      - /var/run/mssql
 
