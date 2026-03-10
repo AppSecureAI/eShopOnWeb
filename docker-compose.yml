@@ -6,6 +6,8 @@ services:
     build:
       context: .
       dockerfile: src/Web/Dockerfile
+    security_opt:
+      - no-new-privileges:true
     depends_on:
       - "sqlserver"
   eshoppublicapi:
