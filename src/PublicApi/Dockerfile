@@ -22,4 +22,6 @@ RUN dotnet publish "./PublicApi.csproj" -c Release -o /app/publish
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+USER appuser
 ENTRYPOINT ["dotnet", "PublicApi.dll"]
